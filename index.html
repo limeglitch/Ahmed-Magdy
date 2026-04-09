@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>AHMED MAGDY | LIVE ACCESS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: black;
+    color: #00ff9f;
+    font-family: monospace;
+    overflow-x: hidden;
+    padding: 10px;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 1.3rem;
+    text-align: center;
+    border-bottom: 1px solid #00ff9f;
+    padding-bottom: 8px;
+    word-break: break-word;
+}
+
+h1::before {
+    content: "⚡ ";
+    color: #ff4444;
+}
+
+h2 {
+    font-size: 1.1rem;
+    border-bottom: 1px solid #00ff9f;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+h2::before {
+    content: ">> ";
+    color: #00ff9f;
+}
+
+.section {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #00ff9f;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.7);
+    word-break: break-word;
+}
+
+.profile-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #00ff9f;
+    margin-right: 12px;
+    vertical-align: middle;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.info-text {
+    flex: 1;
+}
+
+.info-text p {
+    margin: 5px 0;
+    font-size: 0.85rem;
+}
+
+.income-text {
+    color: #ffaa44;
+    font-weight: bold;
+    margin-top: 8px;
+    padding-top: 5px;
+    border-top: 1px dashed #00ff9f40;
+}
+
+#media-vault {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#media-vault img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #00ff9f;
+    background: black;
+}
+
+#call-log, #chat-log {
+    max-height: 280px;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.5);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+}
+
+.call-entry, .chat-message {
+    padding: 5px 0;
+    border-bottom: 1px dashed #00ff9f40;
+    white-space: pre-wrap;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #00ff9f;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.4);
+}
+
+.contact-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #00ff9f;
+}
+
+@media (max-width: 600px) {
+    .profile-img {
+        width: 55px;
+        height: 55px;
+    }
+    .info-text p {
+        font-size: 0.75rem;
+    }
+    h1 {
+        font-size: 1.1rem;
+    }
+    h2 {
+        font-size: 0.95rem;
+    }
+    .section {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+<h1>AHMED MAGDY :: LIVE ACCESS</h1>
+
+<!-- ========== SECTION 1: BASIC INFO ========== -->
+<div class="section">
+<h2>BASIC INFO</h2>
+<div class="info-row">
+    <img id="profile-img" class="profile-img" src="" alt="PROFILE">
+    <div class="info-text">
+        <p><strong>الاسم:</strong> احمد مجدي خليل ابوالحسن</p>
+        <p><strong>الرقم القومي:</strong> 27802082103237</p>
+        <p><strong>تاريخ الميلاد:</strong> 02 / 08 / 1982</p>
+        <p><strong>العمر:</strong> 42 سنة</p>
+        <p><strong>العنوان:</strong> المعادي - القاهرة</p>
+        <div class="income-text">💰 بيستقبل علي فدفوان كاش من 30 لـ 31 ألف شهرياً</div>
+    </div>
+</div>
+</div>
+
+<!-- ========== SECTION 2: CONTACT ========== -->
+<div class="section">
+<h2>CONTACT</h2>
+<p>📞 01012501955</p>
+<p>📞 01004835555</p>
+<p>📞 01022534936</p>
+</div>
+
+<!-- ========== SECTION 3: MEDIA VAULT (Ahmed's Photos) ========== -->
+<div class="section">
+<h2>MEDIA VAULT</h2>
+<div id="media-vault"></div>
+</div>
+
+<!-- ========== SECTION 4: CALL LOGS ========== -->
+<div class="section">
+<h2>CALL LOGS</h2>
+<div id="call-log"></div>
+</div>
+
+<!-- ========== SECTION 5: CONNECTED CONTACT - FARAG ========== -->
+<div class="section">
+<h2>📡 جهة متصلة: فرج</h2>
+<div class="contact-card">
+    <img id="farag-img1" class="contact-img" src="" alt="فرج">
+    <img id="farag-img2" class="contact-img" src="" alt="فرج">
+    <img id="farag-img3" class="contact-img" src="" alt="فرج">
+    <div>
+        <p><strong>📞 رقم الهاتف:</strong> +201119070548</p>
+        <p><strong>الحالة:</strong> متصل</p>
+    </div>
+</div>
+
+<h3 style="font-size:0.9rem; margin-top:10px;">💬 CHAT LOG [مع أحمد مجدي]</h3>
+<div id="chat-log"></div>
+</div>
+
+</div>
+
+<script>
+// ========== BACKGROUND NETWORK ==========
+const canvas = document.getElementById("bg"), ctx = canvas.getContext("2d");
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let points = [];
+for(let i=0;i<45;i++){
+    points.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        vx:(Math.random()-0.5)*0.3,
+        vy:(Math.random()-0.5)*0.3
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<points.length;i++){
+        let p=points[i];
+        p.x+=p.vx;
+        p.y+=p.vy;
+        if(p.x<0||p.x>canvas.width) p.vx*=-1;
+        if(p.y<0||p.y>canvas.height) p.vy*=-1;
+        for(let j=i+1;j<points.length;j++){
+            let p2=points[j];
+            let dist=Math.hypot(p.x-p2.x,p.y-p2.y);
+            if(dist<100){
+                ctx.strokeStyle="rgba(0,255,159,0.1)";
+                ctx.beginPath();
+                ctx.moveTo(p.x,p.y);
+                ctx.lineTo(p2.x,p2.y);
+                ctx.stroke();
+            }
+        }
+        ctx.fillStyle="#00ff9f";
+        ctx.fillRect(p.x,p.y,1.5,1.5);
+    }
+    requestAnimationFrame(animate);
+}
+animate();
+
+// ========== PROFILE IMAGE (second link - for Ahmed) ==========
+const profileImage = "https://i.postimg.cc/3Jyjzjc0/Screenshot-2026-04-04-00-34-19-96-34e4320b62d2b37362cd127a646de73b.jpg";
+document.getElementById("profile-img").src = profileImage;
+
+// ========== AHMED'S OTHER IMAGES (9 photos from before) ==========
+const mediaVault = document.getElementById("media-vault");
+const ahmedImages = [
+    "https://i.postimg.cc/GmrBzcPm/FB-IMG-1775644962136.jpg",
+    "https://i.postimg.cc/HkHJ3p0T/FB-IMG-1775644964227.jpg",
+    "https://i.postimg.cc/Z5Z9jTPb/FB-IMG-1775644966524.jpg",
+    "https://i.postimg.cc/9QV41Wd6/FB-IMG-1775644978689.jpg",
+    "https://i.postimg.cc/DwFW52rt/FB-IMG-1775644983522.jpg",
+    "https://i.postimg.cc/K8FKQZ7S/FB-IMG-1775644985680.jpg",
+    "https://i.postimg.cc/zG5LpJC4/FB-IMG-1775644987502.jpg",
+    "https://i.postimg.cc/CxYZJFGJ/FB-IMG-1775645133887.jpg",
+    "https://i.postimg.cc/CxYZJFCF/Screenshot-2026-04-08-12-42-53-36-a23b203fd3aafc6dcb84e438dda678b6.jpg"
+];
+
+// Add all images to media vault
+for(let imgUrl of ahmedImages) {
+    let img = document.createElement("img");
+    img.src = imgUrl;
+    mediaVault.appendChild(img);
+}
+
+// ========== FARAG'S IMAGES (2 original + first link as third) ==========
+const faragImages = [
+    "https://i.postimg.cc/sgVX7Tzt/FB-IMG-1775645142408.jpg",
+    "https://i.postimg.cc/QdXt1fDn/FB-IMG-1775645147913.jpg",
+    "https://i.postimg.cc/qMtcWc5K/IMG-20260404-003057-161.jpg"
+];
+
+if(faragImages.length > 0) {
+    document.getElementById("farag-img1").src = faragImages[0];
+}
+if(faragImages.length > 1) {
+    document.getElementById("farag-img2").src = faragImages[1];
+}
+if(faragImages.length > 2) {
+    document.getElementById("farag-img3").src = faragImages[2];
+}
+
+// ========== CHAT LOG (Farag with Ahmed) ==========
+const chatLog = document.getElementById("chat-log");
+const chatMessages = [
+    "[٩/٤، ٩:٠٥ ص] فرج : صباح الخير، إنت صاحي؟",
+    "[٩/٤، ٩:٠٦ ص] أحمد : صباح النور، أيوه، ليه؟",
+    "[٩/٤، ٩:٠٧ ص] فرج : كنت بفكر في حاجة حابب أشاركها، بس محتاجة تركيزك شوية.",
+    "[٩/٤، ٩:٠٨ ص] أحمد : قول، إيه هي؟",
+    "[٩/٤، ٩:٠٩ ص] فرج : حاجة زي متابعة بعض الخطوات الصغيرة اللي ممكن تفرق كتير لو اتعملت صح.",
+    "[٩/٤، ٩:١٠ ص] أحمد : يعني زي ترتيب الأولويات ولا إيه بالظبط؟",
+    "[٩/٤، ٩:١١ ص] فرج : أكتر، شوية تنظيم ومتابعة، وكمان حاجة شبه... استكشاف فرص جديدة.",
+    "[٩/٤، ٩:١٢ ص] أحمد : استكشاف؟ ده مثير، زي إيه تقريبا؟",
+    "[٩/٤، ٩:١٣ ص] فرج : حاجات بتشتغل في الخلفية وممكن تجيب نتيجة كويسة لو كنت منتبه.",
+    "[٩/٤، ٩:١٤ ص] أحمد : فهمت، زي عمليات صغيرة بنلاحظها يوميا؟",
+    "[٩/٤، ٩:١٥ ص] فرج : بالظبط، وممكن نعمل تجارب بسيطة ونشوف النتيجة بسرعة.",
+    "[٩/٤، ٩:١٦ ص] أحمد : حلو، طب نبدأ النهاردة؟",
+    "[٩/٤، ٩:١٧ ص] فرج : أيوه، بس محتاجة شوية ترتيب قبل ما نبدأ، عايز أوريك طريقة سهلة.",
+    "[٩/٤، ٩:١٨ ص] أحمد : تمام، وريني، أنا متابع.",
+    "[٩/٤، ٩:١٩ ص] فرج : كده هتلاحظ فرق لو ركزت شويتين على التفاصيل، وفيه خطوات تانية ممكن نستغلها لاحقا.",
+    "[٩/٤، ٩:٢٠ ص] أحمد : ده بيخلي الموضوع مثير، زي ما يكون في شيء بيتجمع في الخلفية من غير ما نحس.",
+    "[٩/٤، ٩:٢١ ص] فرج : بالضبط، شوية صبر ومتابعة دقيقة، وهتشوف نتيجة ممتعة.",
+    "[٩/٤، ٩:٢٢ ص] أحمد : طب وإحنا هنقدر نتابع ده منين؟",
+    "[٩/٤، ٩:٢٣ ص] فرج : مش محتاج مكان معين، بس لازم تكون منتبه لكل صغيرة وكبيرة بتحصل.",
+    "[٩/٤، ٩:٢٤ ص] أحمد : فهمت، زي مراقبة حركة معينة من غير ما حد يحس؟",
+    "[٩/٤، ٩:٢٥ ص] فرج : أيوه، ومن غير ما نلمس حاجة مباشرة، بس النتيجة واضحة لو ركزنا.",
+    "[٩/٤، ٩:٢٦ ص] أحمد : ده فعلا مثير، خلي بالك من نفسك وانت بتتابع.",
+    "[٩/٤، ٩:٢٧ ص] فرج : إنت كمان، وممكن أرسللك خطوات يومية صغيرة بس.",
+    "[٩/٤، ٩:٢٨ ص] أحمد : تمام، هتابع معاك.",
+    "[٩/٤، ٩:٢٩ ص] فرج : بس بصراحة، أوقات هحتاج أعمل شوية تجارب لوحدي الأول قبل ما أشارك النتائج.",
+    "[٩/٤، ٩:٣٠ ص] أحمد : تمام، أنا فاهم، خليها سرية شوية.",
+    "[٩/٤، ٩:٣١ ص] فرج : أيوه، ده أأمن دلوقتي، خصوصا مع اللي حوالينا.",
+    "[٩/٤، ٩:٣٢ ص] أحمد : طيب، بعدين نقرر الوقت المناسب نرجع نكمل.",
+    "[٩/٤، ٩:٣٣ ص] فرج : تمام، وأنا هكون جاهز.",
+    "[٩/٤، ٩:٣٤ ص] أحمد : كويس، خلي فضولك مفتوح، هتشوف حاجات غريبة شوية.",
+    "[٩/٤، ٩:٣٥ ص] فرج : متشوق، مستني أبدأ."
+];
+
+let chatIndex = 0;
+function addChat() {
+    if(chatIndex < chatMessages.length) {
+        const p = document.createElement("p");
+        p.textContent = chatMessages[chatIndex];
+        p.className = "chat-message";
+        chatLog.appendChild(p);
+        chatIndex++;
+        chatLog.scrollTop = chatLog.scrollHeight;
+        setTimeout(addChat, 400);
+    }
+}
+addChat();
+
+// ========== CALL LOGS ==========
+const callLogDiv = document.getElementById("call-log");
+const callNumbers = [
+"01012501955","01004835555","01022534936","01034567291","01156748932","01249817635","01573928461","01098456273","01123567849","01267439518",
+"01519837462","01067245981","01148926357","01273519468","01534687219","01082736459","01196385247","01254897136","01547123869","01039284756",
+"01174652938","01298346571","01562473819","01057384926","01168429573","01275984361","01583947162","01049637285","01127384956","01261473895",
+"01593746218","01028475396","01156294837","01239857146","01547162983","01083594726","01194726385","01257649138","01568437291","01029486735",
+"01173659428","01248593761","01592736418","01056384972","01149286735","01273659418","01538472691","01062749583","01175938426","01294857631",
+"01523648719","01084957263","01163729485","01259387416","01547182936","01037284965","01158492637","01273649518","01598472631","01056372849",
+"01194738265","01265839471","01573629481","01028475936","01149582736","01273649528","01594726381","01063847259","01172638495","01283947516",
+"01547263981","01029384756","01156473829","01275938461","01583629417","01049382756","01173849265","01257639481","01529473816","01062847395",
+"01194726358","01238495716","01573649281"
+];
+
+let callIndex = 0;
+function addCallLog() {
+    if(callIndex >= callNumbers.length) callIndex = 0;
+    const number = callNumbers[callIndex];
+    const direction = Math.random() > 0.5 ? "📞 INCOMING" : "📱 OUTGOING";
+    const duration = Math.floor(Math.random() * 15) + 1;
+    const timestamp = new Date().toLocaleTimeString();
+    const callDiv = document.createElement("div");
+    callDiv.className = "call-entry";
+    callDiv.textContent = `[${timestamp}] ${direction} | ${number} | Duration: ${duration} min`;
+    callLogDiv.appendChild(callDiv);
+    callLogDiv.scrollTop = callLogDiv.scrollHeight;
+    if(callLogDiv.children.length > 50) callLogDiv.removeChild(callLogDiv.firstChild);
+    callIndex++;
+    setTimeout(addCallLog, 1600);
+}
+setTimeout(addCallLog, 500);
+</script>
+</body>
+</html>
